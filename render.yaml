@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pharmalead-ai
+    runtime: python
+    plan: free
+    buildCommand: python --version
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: REQUIRE_AUTH
+        value: "true"
+      - key: APP_USERNAME
+        value: sales
+      - key: APP_PASSWORD
+        sync: false
